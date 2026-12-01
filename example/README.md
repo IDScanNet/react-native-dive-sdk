@@ -83,7 +83,14 @@ npm install
 This pulls `react-native-dive-sdk` from GitHub
 (`IDScanNet/react-native-dive-sdk`) — see
 [`package.json`](package.json). To test against an unreleased version of the
-wrapper, change that line to a local path (`../`) and follow
+wrapper, change that line to a local path (`../`) and run `yarn prepare` at the
+repository root before installing.
+
+Type-check the demo with:
+
+```sh
+npx tsc --noEmit -p tsconfig.json
+```
 
 ## 3. Start Metro
 
@@ -139,7 +146,7 @@ If Metro is on a different host or you're on a USB device that can't reach
 The app exposes two tabs:
 
 - **DIVE SDK** — calls `launchDive` with a fixed
-  `DiveCaptureConfiguration` covering ID, Passport, PassportCard, GreenCard,
+  `DiveCaptureConfiguration` covering DL, Passport, PassportCard, GreenCard,
   and InternationalId flows. Useful for testing every document-capture
   combination shipped by the wrapper.
 - **DIVE Online** — calls `launchDiveOnline` against the `applicantId` you

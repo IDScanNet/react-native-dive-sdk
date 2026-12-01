@@ -27,20 +27,32 @@ export type DiveStepType = 'front' | 'back' | 'pdf' | 'mrz' | 'face';
 /**
  * Document type accepted by `launchDive`.
  *
- * `'ID'` is the canonical value going forward. `'DL'` is kept as a
- * backwards-compatible alias for existing integrators — both names work on
- * iOS and Android (the wrapper maps them to the appropriate native enum on
- * Android; the iOS SDK accepts either). Pick one per `documentTypes` entry —
- * you cannot configure the same flow as both DL and ID simultaneously.
+ * The names match the IDScan DIVE "Available Document Types" list and are
+ * identical to the web library and the iOS SDK:
+ *
+ * - `'DL'` — USA / Canadian driver's licenses
+ * - `'IC'` — USA state ID (non-driver's license)
+ * - `'Passport'` — passports with a 2-line MRZ
+ * - `'PassportCard'` — USA passport cards
+ * - `'GreenCard'` — USA permanent resident cards
+ * - `'InternationalId'` — international documents
+ * - `'EmploymentAuthorization'` — USA employment authorizations
+ *
+ * `'ID'` is a deprecated alias kept for backwards compatibility and resolves
+ * to `'DL'` on both platforms (historically the wrapper used `'ID'` for
+ * driver's licenses). Prefer the explicit `'DL'` / `'IC'` pair: they are
+ * different document classes and cannot be configured as one flow.
  */
 export type DiveDocumentType =
-  | 'ID'
   | 'DL'
+  | 'IC'
   | 'Passport'
   | 'PassportCard'
   | 'GreenCard'
+  | 'InternationalId'
   | 'EmploymentAuthorization'
-  | 'InternationalId';
+  /** @deprecated Use `'DL'` (driver's license) or `'IC'` (state ID card). */
+  | 'ID';
 
 export interface DiveCaptureStepMode {
   uploader: boolean;

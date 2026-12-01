@@ -33,6 +33,20 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
   }
 }
 
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+  func scene(
+    _ scene: UIScene,
+    willConnectTo session: UISceneSession,
+    options connectionOptions: UIScene.ConnectionOptions
+  ) {
+    guard let windowScene = scene as? UIWindowScene,
+          let window = (UIApplication.shared.delegate as? AppDelegate)?.window
+    else { return }
+    window.windowScene = windowScene
+    window.makeKeyAndVisible()
+  }
+}
+
 class ReactNativeDelegate: RCTDefaultReactNativeFactoryDelegate {
   override func sourceURL(for bridge: RCTBridge) -> URL? {
     self.bundleURL()

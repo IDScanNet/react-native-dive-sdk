@@ -58,7 +58,7 @@ class DiveSDKModule: RCTEventEmitter {
     self.resolve = resolve
     self.reject = reject
 
-    var config = configuration as? [String: Any] ?? [:]
+    var config = DiveDocumentTypes.normalize(configuration as? [String: Any] ?? [:])
     config["licenseKey"] = licenseKey
     let diveTheme = DiveThemeBuilder.build(from: theme)
     let resolvedBaseUrl: String? = (baseUrl?.isEmpty == false) ? baseUrl : nil

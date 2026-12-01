@@ -77,8 +77,10 @@ object DiveCaptureConfigBuilder {
     }
 
     private fun mapDocumentType(name: String): DocumentType = when (name) {
-        "DL" -> DocumentType.DriverLicense
-        "ID" -> DocumentType.IdentificationCard
+        // "ID" is a deprecated alias: historically the wrapper used it for
+        // driver's licenses, so it resolves to DriverLicense.
+        "DL", "ID" -> DocumentType.DriverLicense
+        "IC" -> DocumentType.IdentificationCard
         "Passport" -> DocumentType.Passport
         "PassportCard" -> DocumentType.PassportCard
         "GreenCard" -> DocumentType.GreenCard

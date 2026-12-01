@@ -69,7 +69,20 @@ const DIVE_CAPTURE_CONFIG: DiveCaptureConfiguration = {
   documentTypes: [
     {
       isActive: true,
-      type: 'ID',
+      type: 'DL',
+      steps: [
+        {
+          type: 'front',
+          name: 'Document Front',
+          mode: { uploader: true, video: true },
+        },
+        { type: 'back', name: 'back', mode: { uploader: true, video: true } },
+        { type: 'face', name: 'Face', mode: { uploader: true, video: true } },
+      ],
+    },
+    {
+      isActive: true,
+      type: 'IC',
       steps: [
         {
           type: 'front',
@@ -128,6 +141,19 @@ const DIVE_CAPTURE_CONFIG: DiveCaptureConfiguration = {
           mode: { uploader: true, video: true },
         },
         { type: 'mrz', name: 'MRZ', mode: { uploader: true, video: true } },
+        { type: 'face', name: 'Face', mode: { uploader: true, video: true } },
+      ],
+    },
+    {
+      isActive: true,
+      type: 'EmploymentAuthorization',
+      steps: [
+        {
+          type: 'front',
+          name: 'Document Front',
+          mode: { uploader: true, video: true },
+        },
+        { type: 'back', name: 'back', mode: { uploader: true, video: true } },
         { type: 'face', name: 'Face', mode: { uploader: true, video: true } },
       ],
     },

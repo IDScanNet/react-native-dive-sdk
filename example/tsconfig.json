@@ -1,0 +1,11 @@
+{
+  "extends": "@react-native/typescript-config",
+  "compilerOptions": {
+    "noEmit": true,
+    "strict": true,
+    // The RN base config pulls in `jest` typings, but the example has no tests
+    // and does not depend on @types/jest.
+    "types": []
+  },
+  "include": ["src"]
+}

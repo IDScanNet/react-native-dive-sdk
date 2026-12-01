@@ -359,7 +359,7 @@ const configuration: DiveCaptureConfiguration = {
   documentTypes: [
     {
       isActive: true,
-      type: 'ID', // 'ID' or 'DL' — see DiveCaptureConfiguration below
+      type: 'DL', // 'DL' (driver's license) or 'IC' (state ID) — see below
       steps: [
         { type: 'front', name: 'Document Front', mode: { uploader: true, video: true } },
         { type: 'pdf',   name: 'PDF417',         mode: { uploader: true, video: true } },
@@ -625,12 +625,12 @@ interface DiveCaptureConfiguration {
 interface DiveDocumentConfig {
   isActive: boolean;
   /**
-   * Document type. `'ID'` is the canonical value going forward; `'DL'` is
-   * kept as a backwards-compatible alias. Use either — both work on iOS and
-   * Android — but only one per documentTypes entry.
+   * Document type — the IDScan canonical names, identical to the web library
+   * and the iOS SDK. `'ID'` is a deprecated alias that resolves to `'DL'`.
    */
-  type: 'ID' | 'DL' | 'Passport' | 'PassportCard' | 'GreenCard'
-      | 'EmploymentAuthorization' | 'InternationalId';
+  type: 'DL' | 'IC' | 'Passport' | 'PassportCard' | 'GreenCard'
+      | 'InternationalId' | 'EmploymentAuthorization'
+      | 'ID'; // deprecated alias for 'DL'
   steps: DiveCaptureStep[];
 }
 
@@ -641,17 +641,29 @@ interface DiveCaptureStep {
 }
 ```
 
-**`'ID'` vs `'DL'`** — pick one per `documentTypes` entry; both names work
-on iOS and Android. The wrapper handles platform routing transparently:
+**Document type names** — the wrapper uses the IDScan canonical names, the
+same ones the [web library](https://docs.idscan.net/dive/dive-api/web-library-v2-config-settings.html)
+and the iOS SDK accept:
 
-| JS value | iOS | Android |
-|---|---|---|
-| `'ID'` *(canonical)* | passed to `DIVESDK` as-is | mapped to `DocumentType.IdentificationCard` |
-| `'DL'` *(backwards-compatible alias)* | passed to `DIVESDK` as-is | mapped to `DocumentType.DriverLicense` |
+| JS value | IDScan | iOS | Android |
+|---|---|---|---|
+| `'DL'` | DL (1) — USA / Canadian driver's licenses | passed to `DIVESDK` as-is | `DocumentType.DriverLicense` |
+| `'IC'` | IC (1) — USA state ID (non-driver's license) | passed to `DIVESDK` as-is | `DocumentType.IdentificationCard` |
+| `'Passport'` | Passport (2) | passed as-is | `DocumentType.Passport` |
+| `'PassportCard'` | PassportCard (3) | passed as-is | `DocumentType.PassportCard` |
+| `'GreenCard'` | GreenCard (6) | passed as-is | `DocumentType.GreenCard` |
+| `'InternationalId'` | InternationalId (7) | passed as-is | `DocumentType.InternationalId` |
+| `'EmploymentAuthorization'` | EmploymentAuthorization (9) | passed as-is | `DocumentType.EmploymentAuthorization` |
+| `'ID'` *(deprecated)* | — | rewritten to `'DL'` by the wrapper | `DocumentType.DriverLicense` |
 
-You cannot configure the same flow as both DL and ID simultaneously — IDScan
-treats the two as different document types in `documentTypes` and the user
-picks one in the document-type selector UI.
+`'ID'` is a deprecated alias kept for backwards compatibility: it historically
+meant "driver's license" in this wrapper, so it now resolves to `'DL'` on both
+platforms. Prefer `'DL'` or `'IC'` explicitly.
+
+`'DL'` and `'IC'` are different document classes (driver's license vs state ID
+card) and cannot be configured as one flow — IDScan treats them as separate
+entries in `documentTypes` and the user picks one in the document-type selector
+UI.
 
 **Step type naming across platforms**
 
