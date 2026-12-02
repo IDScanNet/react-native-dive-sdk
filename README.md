@@ -626,11 +626,11 @@ interface DiveDocumentConfig {
   isActive: boolean;
   /**
    * Document type — the IDScan canonical names, identical to the web library
-   * and the iOS SDK. `'ID'` is a deprecated alias that resolves to `'DL'`.
+   * and the iOS SDK. `'ID'` is deprecated and platform-dependent.
    */
   type: 'DL' | 'IC' | 'Passport' | 'PassportCard' | 'GreenCard'
       | 'InternationalId' | 'EmploymentAuthorization'
-      | 'ID'; // deprecated alias for 'DL'
+      | 'ID'; // deprecated, platform-dependent — use 'DL' / 'IC'
   steps: DiveCaptureStep[];
 }
 
@@ -654,11 +654,12 @@ and the iOS SDK accept:
 | `'GreenCard'` | GreenCard (6) | passed as-is | `DocumentType.GreenCard` |
 | `'InternationalId'` | InternationalId (7) | passed as-is | `DocumentType.InternationalId` |
 | `'EmploymentAuthorization'` | EmploymentAuthorization (9) | passed as-is | `DocumentType.EmploymentAuthorization` |
-| `'ID'` *(deprecated)* | — | rewritten to `'DL'` by the wrapper | `DocumentType.DriverLicense` |
+| `'ID'` *(deprecated)* | — | passed as-is → driver's license | `DocumentType.IdentificationCard` |
 
-`'ID'` is a deprecated alias kept for backwards compatibility: it historically
-meant "driver's license" in this wrapper, so it now resolves to `'DL'` on both
-platforms. Prefer `'DL'` or `'IC'` explicitly.
+`'ID'` is deprecated and kept only for backwards compatibility; its behaviour is
+unchanged from 0.3.x and **differs per platform** (iOS: driver's license,
+Android: identification card). Use `'DL'` or `'IC'` explicitly — they behave
+identically on both platforms.
 
 `'DL'` and `'IC'` are different document classes (driver's license vs state ID
 card) and cannot be configured as one flow — IDScan treats them as separate

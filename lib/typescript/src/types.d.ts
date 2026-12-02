@@ -33,13 +33,15 @@ export type DiveStepType = 'front' | 'back' | 'pdf' | 'mrz' | 'face';
  * - `'InternationalId'` — international documents
  * - `'EmploymentAuthorization'` — USA employment authorizations
  *
- * `'ID'` is a deprecated alias kept for backwards compatibility and resolves
- * to `'DL'` on both platforms (historically the wrapper used `'ID'` for
- * driver's licenses). Prefer the explicit `'DL'` / `'IC'` pair: they are
- * different document classes and cannot be configured as one flow.
+ * `'ID'` is deprecated and kept only for backwards compatibility, with its
+ * pre-0.4 behaviour unchanged: it is **platform-dependent** — a driver's
+ * license on iOS (the native SDK's `ID`) but an identification card on Android.
+ * Use the explicit `'DL'` / `'IC'` pair, which behaves identically on both
+ * platforms. They are different document classes and cannot be configured as
+ * one flow.
  */
 export type DiveDocumentType = 'DL' | 'IC' | 'Passport' | 'PassportCard' | 'GreenCard' | 'InternationalId' | 'EmploymentAuthorization'
-/** @deprecated Use `'DL'` (driver's license) or `'IC'` (state ID card). */
+/** @deprecated Platform-dependent (iOS: driver's license, Android: ID card). Use `'DL'` or `'IC'`. */
  | 'ID';
 export interface DiveCaptureStepMode {
     uploader: boolean;

@@ -77,9 +77,11 @@ object DiveCaptureConfigBuilder {
     }
 
     private fun mapDocumentType(name: String): DocumentType = when (name) {
-        // "ID" is a deprecated alias: historically the wrapper used it for
-        // driver's licenses, so it resolves to DriverLicense.
-        "DL", "ID" -> DocumentType.DriverLicense
+        "DL" -> DocumentType.DriverLicense
+        // Deprecated, behaviour unchanged since 0.3.0: on Android "ID" is an
+        // identification card (on iOS the native SDK treats it as a driver's
+        // license). Use "DL" / "IC" for identical behaviour on both platforms.
+        "ID" -> DocumentType.IdentificationCard
         "IC" -> DocumentType.IdentificationCard
         "Passport" -> DocumentType.Passport
         "PassportCard" -> DocumentType.PassportCard

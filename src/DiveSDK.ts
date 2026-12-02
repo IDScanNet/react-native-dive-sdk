@@ -75,6 +75,13 @@ export async function launchDive(
     };
   }
 
+  if (options.configuration.documentTypes.some((d) => d.type === 'ID')) {
+    console.warn(
+      "[DiveSDK] document type 'ID' is deprecated and platform-dependent " +
+        "(iOS: driver's license, Android: ID card). Use 'DL' or 'IC'."
+    );
+  }
+
   const baseUrl = resolveBaseUrl(options.baseUrl) ?? null;
   const userAgent = resolveUserAgent(options.userAgent) ?? null;
 
