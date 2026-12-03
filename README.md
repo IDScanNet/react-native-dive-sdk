@@ -20,7 +20,7 @@ to map a wrapper release to the corresponding upstream changelog.
 
 | Platform | Native SDK | Version | Source of truth |
 |---|---|---|---|
-| iOS | [DIVE-SDK-iOS](https://github.com/IDScanNet/DIVE-SDK-iOS) (XCFramework — contains both DIVE SDK and DIVE Online) | `3.261014.1` | [`ios/dive_sdk_spm.rb`](ios/dive_sdk_spm.rb) |
+| iOS | [DIVE-SDK-iOS](https://github.com/IDScanNet/DIVE-SDK-iOS) (XCFramework — contains both DIVE SDK and DIVE Online) | `3.261201.1` | [`ios/dive_sdk_spm.rb`](ios/dive_sdk_spm.rb) |
 | Android | [DIVE-SDK-Android](https://github.com/IDScanNet/DIVE-SDK-Android) — `net.idscan.components.android:dvs` | `2.1.2` | [`android/build.gradle`](android/build.gradle) |
 | Android | [DIVE-ONLINE-SDK-Android](https://github.com/IDScanNet/DIVE-ONLINE-SDK-Android) — `net.idscan.components.android:dvsonline` | `2.1.2` | [`android/build.gradle`](android/build.gradle) |
 
@@ -45,7 +45,7 @@ files — no changes to the JS/TS layer are required.
 **File:** [`ios/dive_sdk_spm.rb`](ios/dive_sdk_spm.rb), line 21
 
 ```ruby
-DIVE_SDK_SPM_VERSION = "3.261014.1"   # ← change this to the new tag
+DIVE_SDK_SPM_VERSION = "3.261201.1"   # ← change this to the new tag
 ```
 
 The tag must match a release tag in the
@@ -99,7 +99,7 @@ npm install IDScanNet/react-native-dive-sdk
 yarn add IDScanNet/react-native-dive-sdk
 
 # Specific release tag (recommended for production):
-npm install IDScanNet/react-native-dive-sdk#v0.2.0
+npm install IDScanNet/react-native-dive-sdk#v0.4.2
 ```
 
 ---
